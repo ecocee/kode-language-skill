@@ -16,39 +16,40 @@ kode doctor
 
 ## 2. Install Released Binaries (Recommended)
 
+Always download release artifacts or installer scripts first, inspect them, and verify checksums (`SHA256SUMS.txt`) before executing.
+
 ### macOS or Linux
 
-Full setup (installs `kode`, plus `clang` / C linker if missing, and runs `kode doctor`):
+Download and inspect `setup.sh` (installs `kode`, plus `clang` / C linker if missing, and runs `kode doctor`) or `install.sh` (compiler only):
 
 ```sh
-curl -fsSL https://kode.ecocee.in/setup.sh | sh
+curl -fsSLO https://kode.ecocee.in/setup.sh
+sh setup.sh
 ```
 
-Compiler only (when `clang` and a C linker are already installed):
+Or install directly from a checksum-verified release archive (`SHA256SUMS.txt` is published on every GitHub Release):
 
 ```sh
-curl -fsSL https://kode.ecocee.in/install.sh | sh
-curl -fsSL https://kode.ecocee.in/install.sh | sh -s -- --version 0.3.17
+curl -fsSLO https://github.com/ecocee/Kode/releases/download/v0.3.17/kode-v0.3.17-macos-arm64.tar.gz
+curl -fsSLO https://github.com/ecocee/Kode/releases/download/v0.3.17/SHA256SUMS.txt
+shasum -a 256 -c SHA256SUMS.txt --ignore-missing
+curl -fsSLO https://kode.ecocee.in/install.sh
+sh install.sh --from ./kode-v0.3.17-macos-arm64.tar.gz --sums ./SHA256SUMS.txt
 ```
 
 Supported `install.sh` flags: `--version <version>`, `--update`, `--uninstall`, `--from <archive>`, `--dry-run`, `--sums <file>`, `--prefix <dir>`, `--bin-dir <dir>`, `--print-platform`.
 
 ### Windows (Preview, PowerShell)
 
-Full setup (installs `kode`, offers LLVM + MinGW-w64 via `winget`, runs `kode doctor`):
+Download and inspect `setup.ps1` (installs `kode`, offers LLVM + MinGW-w64 via `winget`, runs `kode doctor`) or `install.ps1` (compiler only):
 
 ```powershell
-irm https://kode.ecocee.in/setup.ps1 | iex
-```
-
-Compiler only:
-
-```powershell
-& ([scriptblock]::Create((irm https://kode.ecocee.in/install.ps1)))
+Invoke-WebRequest -Uri https://kode.ecocee.in/setup.ps1 -OutFile setup.ps1
+.\setup.ps1
 ```
 
 Matches `-Version`, `-Update`, `-Uninstall`, `-InstallDir`, `-BinDir`, `-NoPath`, `-From`, `-Sums`, `-DryRun`.
-GUI installer `Kode-Setup.exe` is also published on GitHub Releases.
+GUI installer `Kode-Setup.exe` is also published on GitHub Releases with `SHA256SUMS.txt`.
 
 ### Self-Update
 
@@ -85,3 +86,4 @@ Environment overrides for source checkouts:
 | `linux-{x86_64,aarch64}-musl` | Cross-target | Shipped static musl runtime packs |
 
 Cross-targets known by `kode target list`: `macos-aarch64`, `macos-x86_64`, `linux-x86_64`, `linux-aarch64`, `linux-x86_64-musl`, `linux-aarch64-musl`, `windows-x86_64`, `wasm32-wasi`. Manage packs with `kode target add <name> --path <dir>` and `kode target remove <name>`.
+

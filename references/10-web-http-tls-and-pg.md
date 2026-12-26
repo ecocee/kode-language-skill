@@ -51,7 +51,8 @@ r3 = http_request("DELETE", "http://localhost:8080/users/1", {}, "")
 ## PostgreSQL (`pg`)
 
 ```kode
-db = pg.connect("postgres://user:pass@127.0.0.1:5432/app?sslmode=disable")
+url = env("DATABASE_URL") ?? "postgres://127.0.0.1:5432/app?sslmode=disable"
+db = pg.connect(url)
 pg.exec(db, "create table t (id int, name text)")
 res = pg.query(db, "select id, name from t where id > $1", [json.int(0)])
 for row in res["rows"].as_list() {
@@ -63,3 +64,4 @@ pg.close(db)
 - Connection handle is an `int`. `pg.exec` runs simple SQL; `pg.query` binds `$1..$N` (`json.null()`, bool, int, float, string).
 - Result JSON has `command`, `columns`, `rows`, and `affected`. Errors include SQLSTATE (e.g., `42P01`).
 - Plain TCP only (`?sslmode=disable` required); no MD5 auth, no `COPY`, no `LISTEN`/`NOTIFY`.
+
