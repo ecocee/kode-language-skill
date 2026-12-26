@@ -14,3 +14,4 @@ This repository maintains the official Agent Skill for the [Kode programming lan
 ```
 
 5. **Sign off commits:** Use `git commit -s` (DCO).
+

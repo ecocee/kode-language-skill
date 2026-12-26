@@ -18,15 +18,15 @@ for key in ("name:", "description:", "license:", "metadata:"):
     assert key in fm, f"SKILL.md frontmatter missing {key}"
 assert "name: kode-language-skill" in fm, "SKILL.md name must match kode-language-skill"
 
+ref_dir = os.path.join(root, "references")
+refs = sorted(os.path.join(ref_dir, f) for f in os.listdir(ref_dir) if f.endswith(".md"))
+assert len(refs) == 12, f"Expected 12 reference chapters, found {len(refs)}"
+
 md_files = [
     os.path.join(root, "SKILL.md"),
     os.path.join(root, "README.md"),
     os.path.join(root, "CONTRIBUTING.md"),
-] + sorted(
-    os.path.join(root, "references", f)
-    for f in os.listdir(os.path.join(root, "references"))
-    if f.endswith(".md")
-)
+] + refs
 
 link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 for path in md_files:
@@ -49,31 +49,15 @@ for f in \
     "$ROOT/examples/collections_sort.kode" \
     "$ROOT/examples/errors_optionals.kode" \
     "$ROOT/examples/concurrency.kode" \
+    "$ROOT/examples/web_router.kode" \
     "$ROOT/examples/project_demo/src/main.kode"
 do
-    echo "  -> fmt/check/run: ${f#$ROOT/}"
-    "$KODE_BIN" fmt --check "$f"
-    out="$("$KODE_BIN" check "$f" --format=json)"
-    if [ -n "$out" ]; then
-        echo "Unexpected JSON diagnostics on $f: $out" >&2
-        exit 1
-    fi
-    "$KODE_BIN" run "$f" >/dev/null
+    echo "  -> verify: ${f#$ROOT/}"
+    python3 "$ROOT/scripts/kode_verify.py" "$f" --kode "$KODE_BIN" --run >/dev/null
 done
 
 echo "  -> fmt --check: examples/project_demo/src/math_util.kode"
 "$KODE_BIN" fmt --check "$ROOT/examples/project_demo/src/math_util.kode"
-
-for f in \
-    "$ROOT/examples/basics.kode" \
-    "$ROOT/examples/collections_sort.kode" \
-    "$ROOT/examples/errors_optionals.kode" \
-    "$ROOT/examples/concurrency.kode" \
-    "$ROOT/examples/project_demo/src/main.kode"
-do
-    echo "  -> test: ${f#$ROOT/}"
-    "$KODE_BIN" test "$f" >/dev/null
-done
 
 tmp_bin="$(mktemp -t kode_skill_demo.XXXXXX)"
 rm -f "$tmp_bin"

@@ -1,0 +1,48 @@
+import "std/math"
+
+fn get_item(req: Request) -> Response {
+    id = req.params["id"].to_int()
+    obj = json_obj()
+    obj["id"] = json_int(id)
+    obj["clamped"] = json_float(clamp(float(id), 0.0, 100.0))
+    return Response.json(json_map(obj))
+}
+
+fn create_item(req: Request) -> Response {
+    doc = req.json()
+    if not doc.has("name") {
+        throw Error(message: "name is required", code: 400)
+    }
+    return Response(status: 201, body: doc.encode(), content_type: "application/json")
+}
+
+fn health(req: Request) -> Response {
+    return Response.text("ok")
+}
+
+routes = Router()
+routes.get("/items/:id", get_item)
+routes.post("/items", create_item)
+routes.get("/health", health)
+
+// Pass `serve` as an argument only when an HTTP port argument is given.
+if args().len() > 0 {
+    port = args()[0].to_int()
+    serve(port, routes)
+}
+
+test "router_handlers" {
+    req = Request(
+        method: "GET",
+        path: "/items/42",
+        params: {"id": "42"},
+        query: {},
+        headers: {},
+        body: "",
+    )
+    res = get_item(req)
+    assert(res.status == 200)
+    parsed = json_parse(res.body)
+    assert(parsed["id"].as_int() == 42)
+    assert(health(req).body == "ok")
+}

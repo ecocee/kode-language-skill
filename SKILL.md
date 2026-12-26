@@ -1,6 +1,6 @@
 ---
 name: kode-language-skill
-description: Write, build, test, debug, and package programs in the Kode programming language (v0.3.17). Use when working with .kode files, kode.toml/kode.lock projects, kode CLI commands (run, build, check, test, fmt, doctor, lsp), Kode syntax, reference-counted memory (weak), tasks/channels, or installing the Kode toolchain.
+description: Write, build, test, debug, and package programs in the Kode programming language (v0.3.17). Use when working with .kode files, kode.toml/kode.lock projects, kode CLI commands (run, build, check, test, fmt, doctor, lsp), Kode syntax, stdlib/HTTP/PostgreSQL, reference-counted memory (weak), tasks/channels, or installing the Kode toolchain.
 license: Apache-2.0
 compatibility: Supports macOS (arm64), Linux (x86_64, arm64), Windows (x86_64 preview), and wasm32-wasi (preview). Requires kode CLI or setup.sh/setup.ps1.
 metadata:
@@ -16,66 +16,67 @@ metadata:
 # Kode Language Skill
 
 Verified against **`kode 0.3.17`** (language `0.3`, runtime ABI `0006`).
-Kode is a statically typed, reference-counted language that compiles ahead-of-time via LLVM to one self-contained native binary with no VM and no tracing GC.
+Kode is a statically typed, reference-counted language compiled ahead-of-time via LLVM to one self-contained native binary with no VM and no tracing GC.
 
 ## 1. Check the Environment First
-
-Before writing or running Kode code, verify what is installed:
 
 ```sh
 kode --version
 kode doctor
 ```
 
-If `kode` is missing or `kode doctor` fails, see [references/installation.md](references/installation.md) for official one-line installers (`setup.sh` / `setup.ps1`), released archives, and source builds.
+If `kode` is missing or `kode doctor` fails, load [references/01-installation-and-platforms.md](references/01-installation-and-platforms.md).
 
-## 2. Core Workflow for Agents
+## 2. Core Agent Workflow
 
-1. **Fast check with JSON diagnostics:**
-   ```sh
-   kode check file.kode --format=json
-   ```
-   Clean files print nothing and exit `0`. Look up any error code with `kode explain E0201`.
-2. **Run and test:**
-   ```sh
-   kode run file.kode [-- args]
-   kode test [file-or-folder]
-   ```
-3. **Format and build:**
-   ```sh
-   kode fmt file.kode
-   kode build --release file.kode -o app
-   ```
-4. **Check for reference cycles / leaks during testing:**
-   ```sh
-   KODE_LEAK_CHECK=1 kode run file.kode
-   ```
+```sh
+kode check file.kode --format=json      # structured JSON diagnostics (empty + exit 0 when clean)
+kode explain E0201                      # explain any error code
+kode fmt file.kode                      # format source
+kode test [file-or-folder]              # run `test "..." { ... }` blocks
+KODE_LEAK_CHECK=1 kode run file.kode    # run and verify zero RC leaks
+kode build --release file.kode -o app   # build stripped native binary
+```
 
-## 3. Critical Language Rules (Do Not Guess)
+Or run the bundled verification helper:
 
-- **Top-level execution:** Top-level statements run automatically as the program entry point. Defining `fn main()` does **not** run unless `main()` is called at top level (and modules imported by another file cannot have top-level statements).
-- **Types & numbers:** Only 64-bit `int` and 64-bit `float` exist (`u8`, `i32`, `f64` do not exist). No implicit `int`/`float` conversion — use `int(x)` or `float(x)`. Integer `+ - *` and unary `-` trap on overflow (`wrapping_*`, `saturating_*`, `checked_*` are available).
-- **Functions & closures:** Parameter types are always required. Value-returning functions **must** declare `-> RetType`. Closures use `|x: int| expr` (single expression body, explicit parameter types, capture by value).
-- **Collections:** Lists `[T]` and maps `{string: V}` are reference-counted. Maps **only** support `string` keys. Empty lists/maps require a type annotation (`xs: [int] = []`, `m: {string: int} = {}`). `xs.sort(cmp)` takes `cmp: fn(T, T) -> int` (`< 0` puts `a` first).
-- **Classes & interfaces:** Reference types instantiated with `User(name: "Asha")` (no `new`, no `{ ... }` struct literals, no inheritance). Use interfaces and composition.
-- **Optionals & errors:** `T?` with `?.`, `??`, `!`, and flow narrowing (`if x != none { ... }`). `int?`/`float?`/`bool?` work in locals, fields, params, returns, and lists — **not** in maps. Recoverable errors use `throw`, `expr catch e { ... }`, and `try { ... } catch e { ... } finally { ... }`.
-- **Memory:** Atomic reference counting (`weak` breaks cycles; optional `KODE_CYCLE_COLLECT=1` trial-deletion collector exists).
-- **Concurrency:** `spawn f(args)` and `Channel<T>` only accept sendable types (`int`, `float`, `bool`, `string`, `Channel<T>`). Lists, maps, classes, and functions cannot cross task boundaries (serialize with `json.stringify`/`json.parse` instead).
+```sh
+python3 scripts/kode_verify.py file.kode --run
+```
 
-## 4. Reference Guide (Load On Demand)
+## 3. Critical Rules (Never Guess from Other Languages)
 
-| Topic | File |
+- **Top-level execution:** Top-level statements run automatically. `fn main()` does **not** run unless called at top level. Imported modules cannot have top-level statements (`E0403`).
+- **Numbers:** Only 64-bit `int` and `float` (`u8`/`i32`/`f64` are `E0303`). No implicit numeric coercion (`int(x)`, `float(x)`). `int` `+ - *` and unary `-` trap on overflow.
+- **Logical ops:** Use `and`, `or`, `not` (not `&&`, `||`, `!`).
+- **Functions & closures:** Value-returning functions require `-> Type`. Closures `|x: int| expr` take a single expression, require param types (`E0241`), capture by value, and cannot capture `this` fields directly (`E0242`).
+- **Classes & enums:** Construct classes with `User(name: "Asha")` (no `new`, no `{ ... }`, no inheritance — use `interface` + composition). Enums support payloads + exhaustive `match`.
+- **Collections:** Empty lists/maps/channels require types (`xs: [int] = []`, `m: {string: int} = {}`, `ch: Channel<int> = channel()`). Map keys are `string`-only; `xs.sort(cmp)` takes `fn(T, T) -> int` (`< 0` puts `a` first).
+- **Memory & concurrency:** Atomic RC (`weak` breaks cycles). `spawn` and `Channel<T>` only accept sendable types (`int`, `float`, `bool`, `string`, `Channel<T>`).
+
+## 4. Reference Chapters (Progressive Disclosure)
+
+| Chapter | Topic |
 |---|---|
-| Install, `kode doctor`, release vs source build, platforms | [references/installation.md](references/installation.md) |
-| Syntax, types, `const fn`, classes, enums, optionals, errors, RC/`weak` | [references/language-guide.md](references/language-guide.md) |
-| Stdlib (`json`, `http`, `fs`, `pg`, `math`, `time`), `spawn`/`Channel<T>`, `extern fn` | [references/stdlib-and-concurrency.md](references/stdlib-and-concurrency.md) |
-| CLI flags, `kode.toml`/`kode.lock`, `kode test`, `kode lsp`, `wasm32-wasi`, musl | [references/cli-and-packages.md](references/cli-and-packages.md) |
-| Unsupported features, hard limits, idiomatic Kode patterns | [references/limitations-and-idioms.md](references/limitations-and-idioms.md) |
+| [01-installation-and-platforms.md](references/01-installation-and-platforms.md) | `setup.sh`/`setup.ps1`, source build, `kode doctor`, platforms & cross-targets |
+| [02-syntax-and-types.md](references/02-syntax-and-types.md) | Lexical rules, types, `const fn`, overflow-safe ops, control flow |
+| [03-functions-and-generics.md](references/03-functions-and-generics.md) | Functions, closures, monomorphized generics, `extern fn` C FFI |
+| [04-classes-enums-interfaces.md](references/04-classes-enums-interfaces.md) | Classes, methods, interfaces, enums, `match`/`is` |
+| [05-collections-and-strings.md](references/05-collections-and-strings.md) | `string`, `StringBuilder`, `bytes(n)`, `[T]`, `sort(cmp)`, slices, `{string: V}` |
+| [06-optionals-and-errors.md](references/06-optionals-and-errors.md) | `T?`, `?.`, `??`, `!`, narrowing, `throw`, `try`/`catch`/`finally` |
+| [07-memory-and-performance.md](references/07-memory-and-performance.md) | Atomic RC, `weak`, `KODE_LEAK_CHECK=1`, `KODE_CYCLE_COLLECT=1`, perf tips |
+| [08-concurrency-and-channels.md](references/08-concurrency-and-channels.md) | `spawn`, `await`, `Task<T>`, `Channel<T>`, sendable rules |
+| [09-stdlib-and-modules.md](references/09-stdlib-and-modules.md) | `std/*` modules, `json`, `math`, `fs`, `time`, `exec` |
+| [10-web-http-tls-and-pg.md](references/10-web-http-tls-and-pg.md) | `serve`, `serve_tls` (DER), `Router`, `http_get`/`post`, `pg` client |
+| [11-cli-packages-and-editors.md](references/11-cli-packages-and-editors.md) | CLI flags, `--format=json`, `kode.toml`/`kode.lock`, `kode lsp`, `wasm32-wasi` |
+| [12-limitations-and-idioms.md](references/12-limitations-and-idioms.md) | Unsupported features, hard limits, idiomatic patterns, agent pitfalls |
 
-## 5. Runnable Examples
+## 5. Runnable Examples & Scripts
 
-- [examples/basics.kode](examples/basics.kode) — types, `const fn`, enums, `match`, classes, interfaces
-- [examples/collections_sort.kode](examples/collections_sort.kode) — lists, slices, maps, `sort(cmp)`, `map`/`filter`
+- [examples/basics.kode](examples/basics.kode) — `const fn`, enums, `match`, classes, interfaces
+- [examples/collections_sort.kode](examples/collections_sort.kode) — lists, maps, `sort(cmp)`, `map`/`filter`
 - [examples/errors_optionals.kode](examples/errors_optionals.kode) — `T?`, narrowing, `throw`, `try`/`catch`/`finally`
-- [examples/concurrency.kode](examples/concurrency.kode) — `spawn`, `await`, `Channel<T>`, `send`/`recv`/`close`
-- [examples/project_demo/](examples/project_demo/) — package layout with `kode.toml`, module imports, and `test` blocks
+- [examples/concurrency.kode](examples/concurrency.kode) — `spawn`, `await`, `Channel<T>`
+- [examples/web_router.kode](examples/web_router.kode) — `Router`, `Request`, `Response`, `Json`, `std/math`
+- [examples/project_demo/](examples/project_demo/) — `kode.toml` package with module imports and `test` blocks
+- [scripts/kode_verify.py](scripts/kode_verify.py) — agent verification runner (`fmt`, `--format=json`, `test`, leak check)
