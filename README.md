@@ -26,6 +26,21 @@ Install from a local clone:
 npx skills add ./kode-language-skill
 ```
 
+## Updating
+
+Update the installed skill from GitHub:
+
+```sh
+npx skills check
+npx skills update
+```
+
+Update the Kode compiler itself:
+
+```sh
+kode self-update --apply
+```
+
 ## Structure
 
 - [`SKILL.md`](SKILL.md) — Concise Agent Skills entry point and progressive-disclosure index.

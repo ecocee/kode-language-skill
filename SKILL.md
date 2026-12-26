@@ -18,6 +18,14 @@ metadata:
 Verified against **`kode 0.3.17`** (language `0.3`, runtime ABI `0006`).
 Kode is a statically typed, reference-counted language compiled ahead-of-time via LLVM to one self-contained native binary with no VM and no tracing GC.
 
+## When to Apply
+
+Use this skill when:
+- Writing, reviewing, or refactoring `.kode` programs and `kode.toml` packages
+- Installing or troubleshooting the `kode` toolchain (`kode doctor`, `setup.sh` / `setup.ps1`)
+- Using `const fn`, `extern fn` C FFI, `Router`/`http`/`pg`, `spawn`/`Channel<T>`, or `weak` references
+- Fixing compiler diagnostics (`E0xxx`) or reference-counting leaks (`KODE_LEAK_CHECK=1`)
+
 ## 1. Check the Environment First
 
 ```sh
