@@ -1,0 +1,5 @@
+[package]
+name = "project_demo"
+version = "0.1.0"
+root = "src"
+kode = "0.3"

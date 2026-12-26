@@ -1,0 +1,26 @@
+fn producer(ch: Channel<string>, count: int) -> int {
+    for i in 0..count {
+        send(ch, "msg-${i}")
+    }
+    return count
+}
+
+ch: Channel<string> = channel()
+t = spawn producer(ch, 3)
+
+received: [string] = []
+for i in 0..3 {
+    received.add(recv(ch))
+}
+done = await t
+close(ch)
+
+print("received:", received.join(", "))
+print("count:", done)
+
+test "channel_roundtrip" {
+    q: Channel<int> = channel()
+    send(q, 42)
+    assert(recv(q) == 42)
+    close(q)
+}

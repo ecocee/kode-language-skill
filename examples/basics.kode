@@ -1,0 +1,32 @@
+const fn square(x: int) -> int {
+    return x * x
+}
+
+interface Summary {
+    fn summary() -> string
+}
+
+enum Role {
+    Admin
+    Member(level: int)
+}
+
+class User implements Summary {
+    name: string
+    role: Role
+
+    fn summary() -> string {
+        match role {
+            Role.Admin => return "${name}: admin"
+            Role.Member(lvl) => return "${name}: member-${lvl}"
+        }
+    }
+}
+
+print("square(7) =", square(7))
+u = User(name: "Asha", role: Role.Member(level: 3))
+print(u.summary())
+
+test "square" {
+    assert(square(5) == 25)
+}

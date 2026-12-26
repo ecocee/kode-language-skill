@@ -1,0 +1,7 @@
+.DS_Store
+*.o
+*.out
+target/
+kode-sdk/
+examples/project_demo/main
+examples/project_demo/kode.lock

@@ -1,0 +1,33 @@
+class TaskItem {
+    priority: int
+    label: string
+}
+
+nums = [5, 1, 4, 2, 3]
+nums.sort(|a: int, b: int| b - a)
+print("desc:", nums)
+
+doubled = nums.map(|n: int| n * 2)
+print("doubled:", doubled)
+
+items = [
+    TaskItem(2, "b1"),
+    TaskItem(1, "a1"),
+    TaskItem(2, "b2"),
+]
+items.sort(|x: TaskItem, y: TaskItem| x.priority - y.priority)
+for it in items {
+    print("${it.priority}:${it.label}")
+}
+
+scores = {"asha": 10, "ravi": 20}
+for name, score in scores {
+    print(name, score)
+}
+
+test "sort_and_map" {
+    xs = [3, 1, 2]
+    xs.sort()
+    assert(xs[0] == 1)
+    assert(xs.last() == 3)
+}

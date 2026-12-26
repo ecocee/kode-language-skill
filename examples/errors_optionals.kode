@@ -1,0 +1,30 @@
+fn parse_positive(n: int) -> int {
+    if n <= 0 {
+        throw Error(message: "must be positive", code: 400)
+    }
+    return n * 10
+}
+
+maybe: int? = none
+print("default:", maybe ?? 99)
+maybe = 7
+if maybe != none {
+    print("narrowed:", maybe + 1)
+}
+
+ok = parse_positive(3) catch e { -1 }
+bad = parse_positive(0) catch e { -1 }
+print("ok:", ok, "bad:", bad)
+
+try {
+    parse_positive(-2)
+} catch err {
+    print("caught:", err.code, err.message)
+} finally {
+    print("cleanup")
+}
+
+test "catch_value" {
+    v = parse_positive(-1) catch e { 0 }
+    assert(v == 0)
+}
