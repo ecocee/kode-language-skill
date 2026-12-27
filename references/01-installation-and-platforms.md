@@ -39,7 +39,7 @@ sh install.sh --from ./kode-v0.3.17-macos-arm64.tar.gz --sums ./SHA256SUMS.txt
 
 Supported `install.sh` flags: `--version <version>`, `--update`, `--uninstall`, `--from <archive>`, `--dry-run`, `--sums <file>`, `--prefix <dir>`, `--bin-dir <dir>`, `--print-platform`.
 
-### Windows (Preview, PowerShell)
+### Windows (PowerShell)
 
 Download and inspect `setup.ps1` (installs `kode`, offers LLVM + MinGW-w64 via `winget`, runs `kode doctor`) or `install.ps1` (compiler only):
 
@@ -81,7 +81,7 @@ Environment overrides for source checkouts:
 |---|---|---|
 | macOS 14+ (arm64) | Supported | Native; `-g` backtraces via `.dSYM` + `atos` |
 | Linux glibc (arm64, x86-64) | Supported | Native; `-g` backtraces via `addr2line` |
-| Windows (x86-64) | Preview | MinGW-w64 + LLD (`clang` + `gcc`); MSVC unsupported |
+| Windows (x86-64) | Supported | MinGW-w64 + LLD (`clang` + `gcc`); MSVC unsupported |
 | `wasm32-wasi` | Preview | Scalar printing + checked `int` arithmetic only (ADR 0064) |
 | `linux-{x86_64,aarch64}-musl` | Cross-target | Shipped static musl runtime packs |
 
