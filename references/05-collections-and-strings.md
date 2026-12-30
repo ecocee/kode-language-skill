@@ -64,5 +64,6 @@ for k, v in ages {
 }
 ```
 
-- **Keys are always `string`** (ADR 0014). Integer keys and `{string: int?}` optional scalar values (`E0219`) are not supported yet.
+- **Keys are always `string`** (ADR 0014). Map values support `int?`, `float?`, and `bool?` optional scalars (ADR 0074); integer keys are not supported.
 - `print(xs)` and `"${xs}"` format lists and maps cleanly (`[1, 2]`, `{"a": 1}`).
+

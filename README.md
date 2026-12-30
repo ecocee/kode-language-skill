@@ -2,7 +2,7 @@
 
 [![skills.sh](https://skills.sh/b/ecocee/kode-language-skill)](https://skills.sh/ecocee/kode-language-skill)
 
-Official [Agent Skills](https://agentskills.io) package for the **Kode** programming language (`kode 0.3.17`, language `0.3`, runtime ABI `0006`).
+Official [Agent Skills](https://agentskills.io) package for the **Kode** programming language (`kode 0.3.18`, language `0.3`, runtime ABI `0006`).
 
 Gives AI coding agents (Claude Code, Codex, Cursor, Gemini CLI, OpenCode, and any `skills`-compatible client) complete, compiler-verified documentation for Kode syntax, types, memory management, concurrency, web/HTTP/PostgreSQL, CLI workflows, packaging, and known limitations.
 

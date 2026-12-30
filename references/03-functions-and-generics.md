@@ -36,7 +36,7 @@ print(apply(|x: int| x * x, 7))        // 49
 - Captures are **by value** from the enclosing scope at closure creation.
 - Restrictions:
   - Inside a method, `this` fields are not directly visible inside a closure (`E0242`); copy the field into a local variable first.
-  - Optional scalars (`int?`, `float?`, `bool?`) cannot be captured (`E0219`).
+  - Optional scalars (`int?`, `float?`, `bool?`) can be captured by value (ADR 0072).
   - Call a function value by variable name (`f(1)`), not directly on a call expression (`make()(1)`).
   - Function values are not printable (`E0203`).
 
@@ -63,3 +63,4 @@ print(llabs(-5))
 - Names starting with `kode_` or colliding with existing declarations are `E0428`.
 - Link libraries with `--link-lib <name>` and `--link-search <dir>` on `kode run` / `kode build` (`libc` symbols like `llabs` need no flags).
 - Unsafe boundary: match the C signature exactly; Kode reference counting does not apply inside C.
+

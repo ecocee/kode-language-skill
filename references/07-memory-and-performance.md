@@ -39,3 +39,4 @@ class Node {
 4. **Use `xs.sort()`** (zero-arg) when sorting `[int]`, `[float]`, `[string]`, or `[bool]` in natural ascending order (fast runtime sorter vs comparator closure overhead).
 5. **Measure before/after** with `kode build --opt=none` vs default `--release`, and check the main repo's `benchmarks/run.sh` and `benchmarks/memory/rc_overhead.sh`.
 6. **Compiler optimizations (ADR 0069):** MIR lowers non-escaping local classes into growable scoped bump arenas, borrows loop items without retain/release traffic, and proves non-overflowing loop reductions (`nsw`).
+

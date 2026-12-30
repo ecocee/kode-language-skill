@@ -63,3 +63,4 @@ match r {
 - Unit enum variants print as written (`Color.Green` in `print(c)` and `"${c}"`).
 - Payload variants work with `match` and `is` (ADR 0039).
 - `match` must be exhaustive across all variants or end with `_ => ...` (`E0224`).
+

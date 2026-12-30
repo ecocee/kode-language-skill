@@ -51,3 +51,4 @@ close(done)
 - `send(ch, v)` queues without blocking; `recv(ch)` waits until a value arrives; `close(ch)` is idempotent.
 - Sending on a closed channel, or receiving from an empty closed channel, raises a catchable error.
 - Not yet: bounded channels (`channel(16)`), `shared` classes, or a task thread pool.
+

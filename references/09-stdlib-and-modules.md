@@ -11,6 +11,8 @@ Embedded directly in the compiler (no external files needed; relative `./std/...
 | `std/collections` | `sum`, `min_of`, `max_of`, `reversed`, `unique`, `count_of`, `flatten` (for `[int]`) |
 | `std/fs` | `read_text`, `write_text`, `append`, `exists`, `list_dir`, `read_lines`, `write_lines`, `basename`, `dirname`, `extension` |
 | `std/process` | `run`, `run_in`, `succeeded`, `failed`, `output` |
+| `std/prop` | `Tape`, `new_tape`, `replay_tape`, `decode_token`, `check` (seeded property testing, shrinking, `kt1_...` replay tokens) |
+| `std/test` | `assert_true`, `assert_false`, `assert_eq_int`, `assert_eq_float`, `assert_eq_str`, `assert_ne_int`, `assert_ne_str`, `assert_contains`, `assert_starts_with`, `assert_ends_with`, `fail` |
 
 ```kode
 import "std/math"
@@ -41,3 +43,4 @@ Resolved statically by the compiler (shadowed if you declare a local with the sa
 - `exec(program, args, cwd)` -> `ProcessResult { code: int, stdout: string, stderr: string }`:
   - Runs without a shell (`args: [string]`), empty `cwd` inherits current directory.
   - Throws if the process cannot start; non-zero exit status is returned in `r.code`.
+

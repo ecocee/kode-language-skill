@@ -14,7 +14,8 @@ name = p?.name ?? "guest"              // ?. short-circuits on none; ?? gives de
 ```
 
 - `T?` works for heap types (`string`, lists, maps, classes) and scalar types (`int?`, `float?`, `bool?`).
-- Optional scalars (`int?`, `float?`, `bool?`) are unboxed `(value, present)` pairs in locals, class fields, parameters, returns, and `[int?]` lists (ADR 0041, ADR 0058). Not allowed as map values (`E0219`).
+- Optional scalars (`int?`, `float?`, `bool?`) are unboxed `(value, present)` pairs in locals, class fields, parameters, returns, `[int?]` lists, closure captures, and `{string: int?}` maps (ADR 0041, ADR 0058, ADR 0072, ADR 0074).
+- `debug_assert(cond)` and `debug_assert(cond, msg)` throw in dev/`kode test` builds and are stripped under `--release` (ADR 0075).
 - A `T?` cannot be used as `T` directly (`E0220`). Unwrap via:
   - Default: `x ?? fallback`
   - Safe field read: `obj?.field`
@@ -53,3 +54,4 @@ try {
 - `finally` runs on normal completion, thrown error, rethrow, `return`, `break`, and `continue`, and cannot swallow an error. `try { ... } finally { ... }` without `catch` is valid for cleanup.
 - `assert(cond)` throws `Error("assertion failed at line N")` when false.
 - Note: out-of-bounds index/key errors, `/` by zero, integer overflow traps, and `!` on `none` abort the program and are not catchable.
+

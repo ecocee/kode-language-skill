@@ -1,13 +1,16 @@
 # 11. CLI, Packages, Editors & Cross-Targets
 
-## CLI Commands (`kode 0.3.17`)
+## CLI Commands (`kode 0.3.18`)
 
 | Command | Purpose |
 |---|---|
 | `kode run <file.kode> [-- args]` | Compile and execute |
 | `kode build <file.kode> [-o out]` | Compile native executable |
-| `kode check <file.kode>` | Typecheck only |
-| `kode test [file-or-folder]` | Run `test "..." { ... }` blocks (default: `.`) |
+| `kode check <file.kode>` | Typecheck only (incremental; sub-ms clean fast-path) |
+| `kode test [file-or-folder]` | Run `test "..." { ... }` blocks (`--failed`, `--last`, `--slowest`, `--list`, `--seed`, `--replay`, `--deterministic-tasks`) |
+| `kode cache [status\|prune]` | Inspect or prune the incremental cache (`--max-gb`, `--dry-run`) |
+| `kode show <name> [path]` | Show definition + doc comments (`--callers` lists call sites) |
+| `kode lint [path] [--dead]` | Report unused private definitions (`--strict`, `--format=json`) |
 | `kode fmt <paths>...` | Format source (`--check` exits 1 if unformatted) |
 | `kode explain <CODE>` | Explain error/warning code (e.g. `E0201`) |
 | `kode doctor` | Check compiler, backend, linker, ABI, and package config |
@@ -24,6 +27,8 @@
 - `-g` / `--debug-info`: Emit DWARF line tables + runtime backtraces (keeps optimizations).
 - `--debug`: Skip MIR optimization + emit line tables.
 - `--opt=none`: Disable MIR and `clang` optimizations (for benchmarking).
+- `--no-cache`: Disable incremental check/build/test caches (`KODE_INCREMENTAL_CACHE=off`).
+- `--self-profile`: Print per-stage compiler timing breakdown on `check`, `build`, `run`, `test`.
 - `--link-lib <name>`, `--link-search <dir>`: Link C libraries for `extern fn`.
 
 ## Packages (`kode.toml` & `kode.lock`)
@@ -56,3 +61,4 @@ shared = { git = "https://example.com/shared.git", rev = "<40-hex-commit>" }
 - `kode target list`: Lists `macos-aarch64`, `macos-x86_64`, `linux-x86_64`, `linux-aarch64`, `linux-x86_64-musl`, `linux-aarch64-musl`, `windows-x86_64`, `wasm32-wasi`.
 - Static Linux ELFs: `--target linux-x86_64-musl` or `linux-aarch64-musl` (shipped musl packs).
 - `wasm32-wasi` (preview): `kode build --target wasm32-wasi prog.kode -o prog.wasm` (needs `clang` + `wasm-ld` or `rust-lld`; scalar printing and checked `int` arithmetic only).
+
