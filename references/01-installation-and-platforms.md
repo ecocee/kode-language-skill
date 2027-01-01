@@ -30,11 +30,11 @@ sh setup.sh
 Or install directly from a checksum-verified release archive (`SHA256SUMS.txt` is published on every GitHub Release):
 
 ```sh
-curl -fsSLO https://github.com/ecocee/Kode/releases/download/v0.3.18/kode-v0.3.18-macos-arm64.tar.gz
-curl -fsSLO https://github.com/ecocee/Kode/releases/download/v0.3.18/SHA256SUMS.txt
+curl -fsSLO https://github.com/ecocee/Kode/releases/download/v0.3.19/kode-v0.3.19-macos-arm64.tar.gz
+curl -fsSLO https://github.com/ecocee/Kode/releases/download/v0.3.19/SHA256SUMS.txt
 shasum -a 256 -c SHA256SUMS.txt --ignore-missing
 curl -fsSLO https://kode.ecocee.in/install.sh
-sh install.sh --from ./kode-v0.3.18-macos-arm64.tar.gz --sums ./SHA256SUMS.txt
+sh install.sh --from ./kode-v0.3.19-macos-arm64.tar.gz --sums ./SHA256SUMS.txt
 ```
 
 Supported `install.sh` flags: `--version <version>`, `--update`, `--uninstall`, `--from <archive>`, `--dry-run`, `--sums <file>`, `--prefix <dir>`, `--bin-dir <dir>`, `--print-platform`.

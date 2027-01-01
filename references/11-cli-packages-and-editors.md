@@ -1,6 +1,6 @@
 # 11. CLI, Packages, Editors & Cross-Targets
 
-## CLI Commands (`kode 0.3.18`)
+## CLI Commands (`kode 0.3.19`)
 
 | Command | Purpose |
 |---|---|
@@ -25,7 +25,7 @@
 - `--strict`: Treat warnings (`W0xxx`) as errors.
 - `--release`: Strip symbols from output binary.
 - `-g` / `--debug-info`: Emit DWARF line tables + runtime backtraces (keeps optimizations).
-- `--debug`: Skip MIR optimization + emit line tables.
+- `--debug`: Skip MIR optimization + emit line tables (supports both Apple `ld64` and `ld64.lld` on macOS).
 - `--opt=none`: Disable MIR and `clang` optimizations (for benchmarking).
 - `--no-cache`: Disable incremental check/build/test caches (`KODE_INCREMENTAL_CACHE=off`).
 - `--self-profile`: Print per-stage compiler timing breakdown on `check`, `build`, `run`, `test`.

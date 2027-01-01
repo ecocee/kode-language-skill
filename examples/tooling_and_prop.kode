@@ -1,0 +1,28 @@
+import "std/prop"
+
+fn clamp_nonneg(x: int) -> int {
+    if x < 0 {
+        return 0
+    }
+    return x
+}
+
+// `debug_assert` runs in dev/test builds and is stripped under `--release`.
+debug_assert(clamp_nonneg(-5) == 0, "negative values clamp to 0")
+debug_assert(clamp_nonneg(12) == 12)
+
+// Optional scalar map values (`{string: int?}`).
+scores: {string: int?} = {"alice": 10, "bob": none}
+alice = scores["alice"] ?? 0
+bob = scores["bob"] ?? -1
+print("scores:", alice, bob)
+
+// Seeded property testing with `std/prop` (`check` throws with a `kt1_...` token on failure).
+check(25, |t: Tape| clamp_nonneg(t.pick(100) - 50) >= 0)
+print("prop_ok: true")
+
+test "clamp_nonneg handles bounds" {
+    assert(clamp_nonneg(-1) == 0)
+    assert(clamp_nonneg(0) == 0)
+    assert(clamp_nonneg(42) == 42)
+}

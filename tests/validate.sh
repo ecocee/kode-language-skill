@@ -20,7 +20,7 @@ assert "name: kode-language-skill" in fm, "SKILL.md name must match kode-languag
 
 ref_dir = os.path.join(root, "references")
 refs = sorted(os.path.join(ref_dir, f) for f in os.listdir(ref_dir) if f.endswith(".md"))
-assert len(refs) == 12, f"Expected 12 reference chapters, found {len(refs)}"
+assert len(refs) == 13, f"Expected 13 reference chapters, found {len(refs)}"
 
 md_files = [
     os.path.join(root, "SKILL.md"),
@@ -50,6 +50,7 @@ for f in \
     "$ROOT/examples/errors_optionals.kode" \
     "$ROOT/examples/concurrency.kode" \
     "$ROOT/examples/web_router.kode" \
+    "$ROOT/examples/tooling_and_prop.kode" \
     "$ROOT/examples/project_demo/src/main.kode"
 do
     echo "  -> verify: ${f#$ROOT/}"

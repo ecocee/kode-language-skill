@@ -24,7 +24,7 @@ class Node {
   ```sh
   KODE_LEAK_CHECK=1 kode run app.kode
   ```
-  Exits with code `3` and reports live object count if any heap objects leak at exit.
+  Exits with code `3`, reports the live object count, and (when single-threaded) prints strong-cycle member hints suggesting `weak` back-edges if any heap objects leak at exit.
 - **Opt-in cycle collector (ADR 0066):**
   ```sh
   KODE_CYCLE_COLLECT=1 kode run app.kode
@@ -38,5 +38,5 @@ class Node {
 3. **Use `StringBuilder()`** instead of `+` in loops.
 4. **Use `xs.sort()`** (zero-arg) when sorting `[int]`, `[float]`, `[string]`, or `[bool]` in natural ascending order (fast runtime sorter vs comparator closure overhead).
 5. **Measure before/after** with `kode build --opt=none` vs default `--release`, and check the main repo's `benchmarks/run.sh` and `benchmarks/memory/rc_overhead.sh`.
-6. **Compiler optimizations (ADR 0069):** MIR lowers non-escaping local classes into growable scoped bump arenas, borrows loop items without retain/release traffic, and proves non-overflowing loop reductions (`nsw`).
+6. **Compiler optimizations (ADR 0069):** MIR lowers non-escaping local classes into growable scoped bump arenas, borrows loop items without retain/release traffic, folds packed `0..N` fill loops (`ListFill8`), and proves non-overflowing loop reductions (`nsw`) and counted-loop counter increments.
 

@@ -19,7 +19,7 @@ print(await t)
 - **Sendable parameters only (`E0230`):** `spawn` arguments may only be `int`, `float`, `bool`, `string`, or `Channel<T>`. Lists, maps, classes, and closures cannot cross into a task.
 - `await t` blocks for the result (`E0231` if not a `Task<T>`). Errors thrown inside `f` propagate from `await t` and can be handled with `catch` / `try`.
 - Unawaited `Task<T>` handles are joined and freed automatically when the handle goes out of scope.
-- `KODE_TASK_STACK_MB` configures stack size per task (`1`–`1024` MiB, default `64`).
+- `KODE_TASK_STACK_MB` configures stack size per task (`1`–`1024` MiB, default `8`).
 
 ## Channels (`Channel<T>`, `send`, `recv`, `close`)
 

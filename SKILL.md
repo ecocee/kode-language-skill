@@ -1,12 +1,12 @@
 ---
 name: kode-language-skill
-description: Write, build, test, debug, and package programs in the Kode programming language (v0.3.18). Use when working with .kode files, kode.toml/kode.lock projects, kode CLI commands (run, build, check, test, cache, show, lint, fmt, doctor, lsp), Kode syntax, stdlib/HTTP/PostgreSQL, property testing (std/prop), reference-counted memory (weak), tasks/channels, or installing the Kode toolchain.
+description: Write, build, test, debug, and package programs in the Kode programming language (v0.3.19). Use when working with .kode files, kode.toml/kode.lock projects, kode CLI commands (run, build, check, test, cache, show, lint, fmt, doctor, lsp), Kode syntax, stdlib/HTTP/PostgreSQL, property testing (std/prop), reference-counted memory (weak), tasks/channels, or installing the Kode toolchain.
 license: Apache-2.0
 compatibility: Supports macOS (arm64), Linux (x86_64, arm64), Windows (x86_64 via MinGW-w64), and wasm32-wasi (preview). Requires kode CLI or setup.sh/setup.ps1.
 metadata:
   author: ecocee
-  version: "0.3.18"
-  kode-version: "0.3.18"
+  version: "0.3.19"
+  kode-version: "0.3.19"
   language-version: "0.3"
   runtime-abi: "0006"
   repository: "https://github.com/ecocee/Kode"
@@ -15,7 +15,7 @@ metadata:
 
 # Kode Language Skill
 
-Verified against **`kode 0.3.18`** (language `0.3`, runtime ABI `0006`).
+Verified against **`kode 0.3.19`** (language `0.3`, runtime ABI `0006`).
 Kode is a statically typed, reference-counted language compiled ahead-of-time via LLVM to one self-contained native binary with no VM and no tracing GC.
 
 ## When to Apply
@@ -41,9 +41,13 @@ If `kode` is missing or `kode doctor` fails, load [references/01-installation-an
 kode check file.kode --format=json      # structured JSON diagnostics (empty + exit 0 when clean)
 kode explain E0201                      # explain any error code
 kode fmt file.kode                      # format source
-kode test [file-or-folder]              # run `test "..." { ... }` blocks
-KODE_LEAK_CHECK=1 kode run file.kode    # run and verify zero RC leaks
+kode test [file-or-folder]              # run `test "..." { ... }` blocks (--seed, --replay, --failed, --slowest)
+kode lint [path] [--dead]               # find unused private definitions
+kode show <name> [--callers]            # inspect symbol definition and call sites
+kode cache status|prune                 # inspect or prune incremental cache
+KODE_LEAK_CHECK=1 kode run file.kode    # run and verify zero RC leaks (prints cycle hints)
 kode build --release file.kode -o app   # build stripped native binary
+kode build --debug file.kode -o app     # unoptimized build with DWARF line tables & backtraces
 ```
 
 Or run the bundled verification helper:
@@ -78,6 +82,7 @@ python3 scripts/kode_verify.py file.kode --run
 | [10-web-http-tls-and-pg.md](references/10-web-http-tls-and-pg.md) | `serve`, `serve_tls` (DER), `Router`, `http_get`/`post`, `pg` client |
 | [11-cli-packages-and-editors.md](references/11-cli-packages-and-editors.md) | CLI flags, `--format=json`, `kode.toml`/`kode.lock`, `kode lsp`, `wasm32-wasi` |
 | [12-limitations-and-idioms.md](references/12-limitations-and-idioms.md) | Unsupported features, hard limits, idiomatic patterns, agent pitfalls |
+| [13-tooling-cache-and-testing.md](references/13-tooling-cache-and-testing.md) | `kode cache`, `kode show`, `kode lint`, `std/prop`, `debug_assert`, `--debug` |
 
 ## 5. Runnable Examples & Scripts
 
@@ -86,5 +91,6 @@ python3 scripts/kode_verify.py file.kode --run
 - [examples/errors_optionals.kode](examples/errors_optionals.kode) — `T?`, narrowing, `throw`, `try`/`catch`/`finally`
 - [examples/concurrency.kode](examples/concurrency.kode) — `spawn`, `await`, `Channel<T>`
 - [examples/web_router.kode](examples/web_router.kode) — `Router`, `Request`, `Response`, `Json`, `std/math`
+- [examples/tooling_and_prop.kode](examples/tooling_and_prop.kode) — `std/prop` property testing, `debug_assert`, `{string: int?}`, `test` blocks
 - [examples/project_demo/](examples/project_demo/) — `kode.toml` package with module imports and `test` blocks
 - [scripts/kode_verify.py](scripts/kode_verify.py) — agent verification runner (`fmt`, `--format=json`, `test`, leak check)
