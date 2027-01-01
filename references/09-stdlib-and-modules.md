@@ -41,6 +41,6 @@ Resolved statically by the compiler (shadowed if you declare a local with the sa
 - `env(name)` -> `string?`
 - `exit(code)`
 - `exec(program, args, cwd)` -> `ProcessResult { code: int, stdout: string, stderr: string }`:
-  - Runs without a shell (`args: [string]`), empty `cwd` inherits current directory.
+  - Runs without a shell (`args: [string]`), empty `cwd` inherits current directory; only pass trusted binary names and arguments.
   - Throws if the process cannot start; non-zero exit status is returned in `r.code`.
 

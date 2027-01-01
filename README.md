@@ -35,10 +35,10 @@ npx skills check
 npx skills update
 ```
 
-Update the Kode compiler itself:
+Update the Kode compiler itself (when requested):
 
 ```sh
-kode self-update --apply
+kode self-update
 ```
 
 ## Structure

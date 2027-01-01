@@ -2,7 +2,7 @@
 name: kode-language-skill
 description: Write, build, test, debug, and package programs in the Kode programming language (v0.3.19). Use when working with .kode files, kode.toml/kode.lock projects, kode CLI commands (run, build, check, test, cache, show, lint, fmt, doctor, lsp), Kode syntax, stdlib/HTTP/PostgreSQL, property testing (std/prop), reference-counted memory (weak), tasks/channels, or installing the Kode toolchain.
 license: Apache-2.0
-compatibility: Supports macOS (arm64), Linux (x86_64, arm64), Windows (x86_64 via MinGW-w64), and wasm32-wasi (preview). Requires kode CLI or setup.sh/setup.ps1.
+compatibility: Supports macOS (arm64), Linux (x86_64, arm64), Windows (x86_64 via MinGW-w64), and wasm32-wasi (preview). Requires kode CLI.
 metadata:
   author: ecocee
   version: "0.3.19"

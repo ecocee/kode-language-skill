@@ -14,48 +14,25 @@ kode doctor
 
 `kode doctor` verifies the compiler, target, LLVM backend (`clang` or bundled `kode-codegen`), linker driver (`cc` / `ld64.lld` / `gcc`), runtime archive + ABI, and package state, and compiles a test program. Always run `kode doctor` first if builds fail.
 
-## 2. Install Released Binaries (Recommended)
+## 2. Install Released Binaries (Checksum-Verified)
 
-Always download release artifacts or installer scripts first, inspect them, and verify checksums (`SHA256SUMS.txt`) before executing.
+Download release archives and `SHA256SUMS.txt` directly from GitHub Releases (`https://github.com/ecocee/Kode/releases`) and verify checksums before extracting or running:
 
 ### macOS or Linux
-
-Download and inspect `setup.sh` (installs `kode`, plus `clang` / C linker if missing, and runs `kode doctor`) or `install.sh` (compiler only):
-
-```sh
-curl -fsSLO https://kode.ecocee.in/setup.sh
-sh setup.sh
-```
-
-Or install directly from a checksum-verified release archive (`SHA256SUMS.txt` is published on every GitHub Release):
 
 ```sh
 curl -fsSLO https://github.com/ecocee/Kode/releases/download/v0.3.19/kode-v0.3.19-macos-arm64.tar.gz
 curl -fsSLO https://github.com/ecocee/Kode/releases/download/v0.3.19/SHA256SUMS.txt
 shasum -a 256 -c SHA256SUMS.txt --ignore-missing
-curl -fsSLO https://kode.ecocee.in/install.sh
-sh install.sh --from ./kode-v0.3.19-macos-arm64.tar.gz --sums ./SHA256SUMS.txt
+tar -xzf kode-v0.3.19-macos-arm64.tar.gz
 ```
 
-Supported `install.sh` flags: `--version <version>`, `--update`, `--uninstall`, `--from <archive>`, `--dry-run`, `--sums <file>`, `--prefix <dir>`, `--bin-dir <dir>`, `--print-platform`.
+Linux `.deb` packages and the Windows `Kode-Setup.exe` installer are also published on GitHub Releases alongside `SHA256SUMS.txt`. Checksum verification (`certutil -hashfile Kode-Setup.exe SHA256` on Windows, `sha256sum -c SHA256SUMS.txt --ignore-missing` on Linux) should always pass before installation.
 
-### Windows (PowerShell)
-
-Download and inspect `setup.ps1` (installs `kode`, offers LLVM + MinGW-w64 via `winget`, runs `kode doctor`) or `install.ps1` (compiler only):
-
-```powershell
-Invoke-WebRequest -Uri https://kode.ecocee.in/setup.ps1 -OutFile setup.ps1
-.\setup.ps1
-```
-
-Matches `-Version`, `-Update`, `-Uninstall`, `-InstallDir`, `-BinDir`, `-NoPath`, `-From`, `-Sums`, `-DryRun`.
-GUI installer `Kode-Setup.exe` is also published on GitHub Releases with `SHA256SUMS.txt`.
-
-### Self-Update
+### Checking for Updates
 
 ```sh
-kode self-update            # check for newer release
-kode self-update --apply    # install newer release
+kode self-update            # check for newer release (read-only; only run --apply when explicitly requested by the user)
 ```
 
 ## 3. Build from Source (Only When Needed)
